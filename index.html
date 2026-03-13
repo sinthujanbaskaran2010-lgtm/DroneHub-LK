@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Drone HUB - LK | Sri Lanka's Premier Drone Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0b1f3a;
+            --secondary-dark: #050e1a;
+            --accent-blue: #00d2ff;
+            --text-light: #f4f7f9;
+            --text-dim: #a0aec0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            background-color: var(--secondary-dark);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Loading Screen --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .loader-text {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(11, 31, 58, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover { color: var(--accent-blue); }
+
+        .mobile-menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 8% 60px;
+            background: radial-gradient(circle at 80% 20%, #162d4d 0%, #050e1a 100%);
+        }
+
+        .hero-content { max-width: 650px; z-index: 2; }
+        .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 40px; }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-primary { background: var(--accent-blue); color: var(--secondary-dark); }
+        .btn-outline { border: 1px solid var(--glass-border); color: var(--text-light); }
+
+        /* --- Global Sections --- */
+        section { padding: 100px 5%; width: 100%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Syncopate', sans-serif; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 10px; }
+        .section-title .underline { width: 50px; height: 3px; background: var(--accent-blue); margin: 0 auto; }
+
+        /* --- Product Catalog --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .product-icon-box {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .product-icon-box i { font-size: 4rem; opacity: 0.8; }
+
+        .product-card h3 { font-size: 1.1rem; margin-bottom: 10px; color: #fff; }
+        .product-desc { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 15px; flex-grow: 1; }
+        .product-price { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 20px; }
+
+        .wa-btn {
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .wa-btn:hover { background: #1da851; }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .contact-container p { margin-bottom: 30px; color: var(--text-dim); }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--primary-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.5s;
+                z-index: 1000;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.5rem; margin: 15px 0; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-text">DRONE HUB</div>
+    </div>
+
+    <nav>
+        <a href="#" class="brand">Drone HUB - LK</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Catalog</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="reveal">Next-Gen Aerial <span style="color:var(--accent-blue)">Technology</span></h1>
+            <p class="reveal">High-performance drones and professional aerial solutions for enthusiasts and professionals in Sri Lanka.</p>
+            <div class="btn-group reveal" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#products" class="btn btn-primary">View Products</a>
+                <a href="#contact" class="btn btn-outline">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-title reveal">
+            <h2>Drone Catalog</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-helicopter"></i></div>
+                <h3>SG109 Max 02 Pro</h3>
+                <p class="product-desc">3-Axis mechanical gimbal with 4K UHD camera for cinematic stability.</p>
+                <div class="product-price">LKR 64,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-satellite-dish"></i></div>
+                <h3>SX-1 Max GPS</h3>
+                <p class="product-desc">Advanced GPS return-to-home and precision positioning technology.</p>
+                <div class="product-price">LKR 62,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-shield-alt"></i></div>
+                <h3>L600 Pro Max G</h3>
+                <p class="product-desc">Industrial grade laser obstacle avoidance for maximum flight safety.</p>
+                <div class="product-price">LKR 52,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-wind"></i></div>
+                <h3>SG109 Max GPS</h3>
+                <p class="product-desc">Smart follow-me modes and long-range transmission for enthusiasts.</p>
+                <div class="product-price">LKR 37,490.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-bolt"></i></div>
+                <h3>S156 FPV Type</h3>
+                <p class="product-desc">High-speed FPV capabilities with low latency for immersive racing.</p>
+                <div class="product-price">LKR 20,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-cube"></i></div>
+                <h3>K6 Max Ultra</h3>
+                <p class="product-desc">Foldable drone featuring 4K photography and altitude hold.</p>
+                <div class="product-price">LKR 12,490.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-eye"></i></div>
+                <h3>P11 Pro 4K</h3>
+                <p class="product-desc">Equipped with obstacle avoidance and 4K camera for beginners.</p>
+                <div class="product-price">LKR 15,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-icon-box"><i class="fas fa-plane"></i></div>
+                <h3>New H21 (GT3)</h3>
+                <p class="product-desc">Sleek neo-style design perfect for flight practice and casual use.</p>
+                <div class="product-price">LKR 9,990.00</div>
+                <a href="https://wa.me/94721352551" class="wa-btn"><i class="fab fa-whatsapp"></i> Contact on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title reveal">
+            <h2>Our Services</h2>
+            <div class="underline"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <div class="product-card reveal">
+                <i class="fas fa-tools" style="font-size: 3rem; color: var(--accent-blue); margin-bottom: 20px;"></i>
+                <h3>Professional Repair</h3>
+                <p class="product-desc">Diagnosis and component replacement for all major drone brands.</p>
+            </div>
+            <div class="product-card reveal">
+                <i class="fas fa-graduation-cap" style="font-size: 3rem; color: var(--accent-blue); margin-bottom: 20px;"></i>
+                <h3>Flight Training</h3>
+                <p class="product-desc">Basic to advanced flight maneuvers for new drone pilots.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title reveal">
+            <h2>Get In Touch</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="contact-container reveal">
+            <p>Have questions about a specific model or need technical support? Contact our team directly via WhatsApp for fast assistance.</p>
+            <a href="https://wa.me/94721352551" class="wa-btn" style="padding: 18px; font-size: 1rem;">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <div style="margin-top: 30px; color: var(--text-dim); font-size: 0.9rem;">
+                <p><i class="fas fa-phone-alt"></i> +94 72 135 2551</p>
+                <p><i class="fas fa-map-marker-alt"></i> Colombo, Sri Lanka</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; border-top: 1px solid var(--glass-border); color: var(--text-dim); font-size: 0.8rem;">
+        &copy; 2026 Drone HUB - LK. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Loader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.visibility = 'hidden'; }, 800);
+            }, 800);
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close menu on link click and fixed navigation
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
